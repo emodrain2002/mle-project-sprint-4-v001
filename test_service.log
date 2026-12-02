@@ -1,0 +1,12 @@
+Scenario 1 - no personal recommendations
+{'user_id': -1, 'recommendations': [53404, 35505245, 33311009, 178529, 24692821, 795836, 37384, 2758009, 328683, 32947997], 'source': 'top_popular', 'online_count': 0, 'offline_count': 10}
+PASS: top popular fallback
+
+Scenario 2 - personal recommendations without online history
+{'user_id': 406, 'recommendations': [49961817, 34105888, 45499814, 39946957, 56920241, 41509811, 31746480, 35505245, 62352387, 49125069], 'source': 'personal', 'online_count': 0, 'offline_count': 10}
+PASS: personal ALS recommendations
+
+Scenario 3 - personal recommendations with online history
+{'user_id': 406, 'recommendations': [437197, 49961817, 629294, 34105888, 34651186, 45499814, 721243, 39946957, 95979, 56920241], 'source': 'mixed', 'online_count': 5, 'offline_count': 5}
+PASS: online and offline sources mixed
+All scenarios passed.
