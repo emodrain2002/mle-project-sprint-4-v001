@@ -54,7 +54,22 @@ def main() -> None:
     assert answer["source"] == "mixed" and answer["online_count"] > 0 and answer["offline_count"] > 0
     assert answer["recommendations"][0] == online_first
     assert any(track in personal_candidates for track in answer["recommendations"])
-    print("PASS: online and offline sources mixed\nAll scenarios passed.")
+    assert seed_track not in answer["recommendations"]
+    print("PASS: online and offline sources mixed, listened track excluded\n")
+
+    print("Scenario 4 - online history without personal recommendations")
+    clear_history(unknown_user)
+    requests.post(
+        f"{BASE_URL}/events",
+        json={"user_id": unknown_user, "track_id": seed_track},
+        timeout=15,
+    ).raise_for_status()
+    answer = request_recommendations(unknown_user)
+    print(answer)
+    assert answer["source"] == "mixed_online_top_popular"
+    assert answer["online_count"] > 0 and answer["offline_count"] > 0
+    assert seed_track not in answer["recommendations"]
+    print("PASS: source reports online and top-popular mixing\nAll scenarios passed.")
 
 
 if __name__ == "__main__":

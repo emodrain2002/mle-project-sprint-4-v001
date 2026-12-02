@@ -8,5 +8,9 @@ PASS: personal ALS recommendations
 
 Scenario 3 - personal recommendations with online history
 {'user_id': 406, 'recommendations': [437197, 49961817, 629294, 34105888, 34651186, 45499814, 721243, 39946957, 95979, 56920241], 'source': 'mixed', 'online_count': 5, 'offline_count': 5}
-PASS: online and offline sources mixed
+PASS: online and offline sources mixed, listened track excluded
+
+Scenario 4 - online history without personal recommendations
+{'user_id': -1, 'recommendations': [437197, 53404, 629294, 35505245, 34651186, 33311009, 721243, 178529, 95979, 24692821], 'source': 'mixed_online_top_popular', 'online_count': 5, 'offline_count': 5}
+PASS: source reports online and top-popular mixing
 All scenarios passed.

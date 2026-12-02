@@ -65,16 +65,26 @@ class RecommendationStore:
         self.history[user_id] = (self.history[user_id] + [track_id])[-20:]
 
     def online_candidates(self, user_id: int) -> list[int]:
+        listened = set(self.history.get(user_id, []))
         values: list[int] = []
         for track_id in reversed(self.history.get(user_id, [])):
             values.extend(self.similar.get(track_id, []))
-        return self._unique(values)
+        return [track_id for track_id in self._unique(values) if track_id not in listened]
 
     def recommend(self, user_id: int, limit: int) -> RecommendationResponse:
+        listened = set(self.history.get(user_id, []))
         online = self.online_candidates(user_id)
         personal = self.personal.get(user_id, [])
         offline = personal if personal else self.popular
-        source = "mixed" if online and personal else "online" if online else "personal" if personal else "top_popular"
+        offline = [track_id for track_id in offline if track_id not in listened]
+        if online and personal:
+            source = "mixed"
+        elif online:
+            source = "mixed_online_top_popular"
+        elif personal:
+            source = "personal"
+        else:
+            source = "top_popular"
         result: list[int] = []
         for index in range(max(len(online), len(offline))):
             if index < len(online):
